@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Divuu 🎉</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #1a0033, #000);
+      color: white;
+      text-align: center;
+    }h1 {
+  margin-top: 15px;
+  font-size: 2.4rem;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  margin-top: 5px;
+  opacity: 0.9;
+}
+
+.love {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #ffb6c1;
+  animation: fadeIn 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff69b4; }
+  to { text-shadow: 0 0 25px #ff1493; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Cake */
+.cake {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 120px;
+  background: #ffb6c1;
+  border-radius: 10px 10px 20px 20%;
+}
+
+.cake::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  width: 100%;
+  height: 30px;
+  background: #ffc0cb;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Candles */
+.candles {
+  position: absolute;
+  top: -55px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.candle {
+  width: 12px;
+  height: 50px;
+  background: white;
+  border-radius: 5px;
+  position: relative;
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 18px;
+  background: orange;
+  border-radius: 50%;
+  animation: flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); }
+  to { transform: translateX(-50%) scale(1.15); }
+}
+
+/* Buttons */
+.controls {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #ff1493;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover { background: #ff69b4; }
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 55px;
+  border-radius: 50%;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-120vh); }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday Divuu 🎂</h1>
+  <p>Close your eyes, make a wish & blow the candles ✨</p>
+  <div class="love">Divu I love you 💖<br>You are my favourite person 🌸<br>May we always stay together & never leave each other 🤞✨</div>  <!-- Background Music -->  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>  <div class="cake">
+    <div class="candles" id="candles"></div>
+  </div>  <div class="controls">
+    <button onclick="playMusic()">Play Music 🎶</button>
+    <button onclick="blowCandle()">Blow Candles 🕯️</button>
+    <button onclick="releaseBalloons()">Release Balloons 🎈</button>
+    <button onclick="confettiBlast()">Surprise 🎉</button>
+  </div>  <script>
+    const AGE = 23; // change number of candles here
+    const candlesDiv = document.getElementById('candles');
+
+    for (let i = 0; i < AGE; i++) {
+      const c = document.createElement('div');
+      c.className = 'candle';
+      const f = document.createElement('div');
+      f.className = 'flame';
+      c.appendChild(f);
+      candlesDiv.appendChild(c);
+    }
+
+    function playMusic() {
+      document.getElementById('music').play();
+    }
+
+    function blowCandle() {
+      document.querySelectorAll('.flame').forEach(f => f.style.display = 'none');
+      confettiBlast();
+    }
+
+    function releaseBalloons() {
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 6000);
+      }
+    }
+
+    function confettiBlast() {
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-10px';
+        c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    // Mobile shake to blow candles
+    if (window.DeviceMotionEvent) {
+      let last = 0;
+      window.addEventListener('devicemotion', e => {
+        const acc = e.accelerationIncludingGravity;
+        const total = Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z);
+        if (total > 40 && Date.now() - last > 1500) {
+          blowCandle();
+          last = Date.now();
+        }
+      });
+    }
+  </script></body>
+</html>
